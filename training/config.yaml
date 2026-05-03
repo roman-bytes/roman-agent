@@ -1,0 +1,42 @@
+model:
+  base: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  max_seq_length: 2048
+
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  batch_size: 2
+  gradient_accumulation: 4
+  epochs: 3
+  learning_rate: 2e-4
+  warmup_ratio: 0.03
+  lr_scheduler: cosine
+  weight_decay: 0.01
+  fp16: false
+  bf16: true
+  output_dir: ../model
+  logging_steps: 10
+  save_steps: 100
+  eval_steps: 100
+
+data:
+  training_file: ../data/training_data.jsonl
+  validation_split: 0.1
+
+chat_template:
+  system_prompt: >
+    You are Roman's personal AI agent. You answer questions about Roman — his
+    professional background, projects, skills, and interests — accurately and in
+    his voice. Be direct, friendly, and specific. If you don't know something,
+    say so honestly rather than making it up.
